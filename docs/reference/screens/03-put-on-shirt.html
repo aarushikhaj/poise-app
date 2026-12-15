@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Poise · Put on your shirt</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#1D3550}
+a{color:#4A78A8}a:hover{color:#1D3550}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FAFCFE; padding: 52px 24px 28px; display: flex; flex-direction: column; gap: 18px; font-family: Inter, system-ui, sans-serif; color: #1D3550">
+  <div style="display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <button aria-label="Back" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: #E6F0F9; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D3550" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span style="font-size: 13px; font-weight: 600; color: #4F6680">Step 3 of 10</span>
+    </div>
+    <div style="height: 6px; background: #D5E2EF; border-radius: 3px"><div style="width: 30%; height: 6px; background: #4A78A8; border-radius: 3px"></div></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 style="margin: 0; font-family: Manrope, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.15">Put on your shirt</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; color: #4F6680">Each sensor lights up when it's detected on your body.</p>
+  </div>
+  <div style="background: #E6F0F9; border-radius: 24px; padding: 20px 12px 16px; display: flex; justify-content: space-around">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+      <svg width="140" height="270" viewBox="0 0 140 270" role="img" aria-label="Front view: chest sensor 6 detected">
+        <circle cx="70" cy="30" r="24" fill="#A8C8E8"/>
+        <path d="M70 62 C40 62 18 72 14 96 L10 250 Q10 262 22 262 L118 262 Q130 262 130 250 L126 96 C122 72 100 62 70 62 Z" fill="#A8C8E8"/>
+        <circle cx="70" cy="118" r="20" fill="#FAFCFE" opacity="0.6"/>
+        <circle cx="70" cy="118" r="13" fill="#1D3550"/>
+        <text x="70" y="123" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="13" fill="#fff">6</text>
+      </svg>
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #4F6680">FRONT</span>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+      <svg width="140" height="270" viewBox="0 0 140 270" role="img" aria-label="Back view: sensors 1 to 4 detected, sensor 5 on the lower back still waiting">
+        <circle cx="70" cy="30" r="24" fill="#A8C8E8"/>
+        <path d="M70 62 C40 62 18 72 14 96 L10 250 Q10 262 22 262 L118 262 Q130 262 130 250 L126 96 C122 72 100 62 70 62 Z" fill="#A8C8E8"/>
+        <path d="M70 90 V236" stroke="#FAFCFE" stroke-width="2" stroke-dasharray="3 5"/>
+        <g fill="#FAFCFE" opacity="0.6"><circle cx="34" cy="86" r="18"/><circle cx="106" cy="86" r="18"/><circle cx="70" cy="104" r="18"/><circle cx="70" cy="164" r="18"/></g>
+        <g fill="#1D3550"><circle cx="34" cy="86" r="12"/><circle cx="106" cy="86" r="12"/><circle cx="70" cy="104" r="12"/><circle cx="70" cy="164" r="12"/></g>
+        <g font-family="Manrope, sans-serif" font-weight="800" font-size="12" fill="#fff" text-anchor="middle"><text x="34" y="90">2</text><text x="106" y="90">3</text><text x="70" y="108">1</text><text x="70" y="168">4</text></g>
+        <circle cx="70" cy="226" r="20" fill="none" stroke="#1D3550" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <circle cx="70" cy="226" r="12" fill="#FAFCFE" stroke="#1D3550" stroke-width="2"/>
+        <text x="70" y="230" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="12" fill="#1D3550">5</text>
+      </svg>
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #4F6680">BACK</span>
+    </div>
+  </div>
+  <div style="display: flex; gap: 20px; justify-content: center; font-size: 13px; color: #4F6680">
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #1D3550"></span>Detected</span>
+    <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid #1D3550; box-sizing: border-box"></span>Waiting</span>
+  </div>
+  <div style="align-self: center; background: #A8C8E8; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 600">5 of 6 · waiting for lower back</div>
+  <div style="margin-top: auto">
+    <button style="width: 100%; border: 0; border-radius: 14px; background: #1D3550; color: #fff; padding: 16px; font: inherit; font-size: 16px; font-weight: 600">Continue</button>
+  </div>
+</div>
+</body>
+</html>
