@@ -30,7 +30,7 @@ export default function Preferences() {
   return (
     <Screen
       step={editing ? undefined : 10}
-      title={editing ? 'Settings' : 'How should we nudge you?'}
+      title={editing ? undefined : 'How should we nudge you?'}
       gap={18}
       footer={
         editing ? (
@@ -49,11 +49,15 @@ export default function Preferences() {
       }
     >
       {editing && (
-        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} style={{ position: 'absolute', top: 52, left: 24, width: 40, height: 40, borderRadius: 20, backgroundColor: color.sageMist, alignItems: 'center', justifyContent: 'center' }}>
-          <Icon name="back" size={20} stroke={color.deepTide} width={2.2} />
-        </Pressable>
+        <View style={{ gap: 18 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} hitSlop={6} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: color.sageMist, alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="back" size={20} stroke={color.deepTide} width={2.2} />
+          </Pressable>
+          <Txt v="h1" accessibilityRole="header">
+            Settings
+          </Txt>
+        </View>
       )}
-      {editing && <View style={{ height: 40, marginTop: -58 + 40 }} />}
       <View style={{ gap: 10 }}>
         <Label>Alert type</Label>
         <Segmented<AlertType>
