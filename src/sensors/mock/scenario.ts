@@ -18,6 +18,8 @@ export interface DemoScenario {
   /** Shrink the alert delay 10× on Home so the demo doesn't take a minute. */
   fastAlerts: boolean;
   ignoreQuietHours: boolean;
+  /** Home: the shirt has ridden up, so readings are unreliable. */
+  shirtShifted: boolean;
 }
 
 /** The story the designed screens tell: sensor 3 low, 5 late on the body, 4 upside down. */
@@ -32,6 +34,7 @@ export const DEFAULT_SCENARIO: DemoScenario = {
   slouchFault: 'none',
   fastAlerts: true,
   ignoreQuietHours: true,
+  shirtShifted: false,
 };
 
 export const scenario = new Store<DemoScenario>({ ...DEFAULT_SCENARIO });

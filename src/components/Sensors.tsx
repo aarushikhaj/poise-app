@@ -17,10 +17,10 @@ export function SensorCard({ s }: { s: SensorStatus }) {
       accessibilityLabel={`Sensor ${s.id}, ${found ? `found, battery ${s.battery} percent${low ? ', low' : ''}` : 'searching'}`}
       style={{
         flex: 1,
-        backgroundColor: found ? color.white : color.cloud,
+        backgroundColor: found ? color.linen : color.beige,
         borderWidth: 1.5,
         borderStyle: found ? 'solid' : 'dashed',
-        borderColor: color.lineSoft,
+        borderColor: color.sandSoft,
         borderRadius: radius.card,
         padding: 14,
         gap: 10,
@@ -33,8 +33,8 @@ export function SensorCard({ s }: { s: SensorStatus }) {
         {found && <CheckBadge />}
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        <View style={{ width: 40, height: 8, borderRadius: 4, backgroundColor: color.mist }}>
-          {found && <View style={{ height: 8, borderRadius: 4, width: `${s.battery}%`, backgroundColor: low ? color.deepTide : color.steadyBlue }} />}
+        <View style={{ width: 40, height: 8, borderRadius: 4, backgroundColor: color.sageMist }}>
+          {found && <View style={{ height: 8, borderRadius: 4, width: `${s.battery}%`, backgroundColor: low ? color.deepTide : color.deepSage }} />}
         </View>
         <Txt v="small">{label}</Txt>
       </View>
@@ -61,9 +61,9 @@ export function PlacementRow({ s, onPress, buzzing, checking }: { s: SensorStatu
         accessibilityHint="Makes this sensor buzz so you can find it"
         onPress={onPress}
         style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => ({
-          backgroundColor: color.white,
+          backgroundColor: color.linen,
           borderWidth: problem && !checking ? 2 : 1,
-          borderColor: problem && !checking ? color.deepTide : buzzing ? color.steadyBlue : color.line,
+          borderColor: problem && !checking ? color.deepTide : buzzing ? color.deepSage : color.sand,
           borderRadius: radius.card,
           paddingVertical: problem && !checking ? 10 : 11,
           paddingHorizontal: problem && !checking ? 13 : 14,
@@ -73,7 +73,7 @@ export function PlacementRow({ s, onPress, buzzing, checking }: { s: SensorStatu
           shadowRadius: 4,
           shadowOffset: { width: 0, height: 1 },
           opacity: pressed ? 0.85 : 1,
-          ...(hovered ? { borderColor: color.steadyBlue } : null),
+          ...(hovered ? { borderColor: color.deepSage } : null),
         })}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -88,7 +88,7 @@ export function PlacementRow({ s, onPress, buzzing, checking }: { s: SensorStatu
           )}
         </View>
         {problem && !checking && (
-          <View style={{ backgroundColor: color.mist, borderRadius: 12, padding: 12, flexDirection: 'row', gap: 14, alignItems: 'center' }}>
+          <View style={{ backgroundColor: color.sageMist, borderRadius: 12, padding: 12, flexDirection: 'row', gap: 14, alignItems: 'center' }}>
             {problem === 'flip' && <FlipDiagram />}
             <Txt v="note" style={{ flex: 1 }}>
               {problem === 'flip'
@@ -112,7 +112,7 @@ export function SensorMini({ s }: { s: SensorStatus }) {
           width: 34,
           height: 34,
           borderRadius: 17,
-          backgroundColor: s.connected ? color.deepTide : color.white,
+          backgroundColor: s.connected ? color.deepTide : color.linen,
           borderWidth: s.connected ? 0 : 2,
           borderColor: color.deepTide,
           borderStyle: 'dashed',

@@ -77,7 +77,7 @@ export default function Slouch() {
         )
       }
     >
-      <View style={{ backgroundColor: color.poiseBlue, borderRadius: radius.panel, height: 210, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ backgroundColor: color.sage, borderRadius: radius.panel, height: 210, alignItems: 'center', justifyContent: 'center' }}>
         {ring ? <CountdownRing ui={cap.ui} size={186} /> : <SeatedScene pose="slouch" width={300} height={170} />}
       </View>
       <StatusLine text={status} />

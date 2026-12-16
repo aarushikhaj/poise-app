@@ -6,7 +6,7 @@ import { Txt } from './Txt';
 /** Segmented choice: mist track, Deep Tide selected segment. */
 export function Segmented<T extends string>({ options, value, onChange, label }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void; label: string }) {
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={{ flexDirection: 'row', backgroundColor: color.mist, borderRadius: 14, padding: 4, gap: 4 }}>
+    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={{ flexDirection: 'row', backgroundColor: color.sageMist, borderRadius: 14, padding: 4, gap: 4 }}>
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -72,12 +72,12 @@ export function StepSlider({ stops, index, onChange, format, label }: { stops: n
         {...pan.panHandlers}
         style={{ height: 44, justifyContent: 'center' }}
       >
-        <View pointerEvents="none" style={{ height: 6, borderRadius: 3, backgroundColor: color.line }}>
-          <View style={{ width: `${frac * 100}%`, height: 6, borderRadius: 3, backgroundColor: color.steadyBlue }} />
+        <View pointerEvents="none" style={{ height: 6, borderRadius: 3, backgroundColor: color.sand }}>
+          <View style={{ width: `${frac * 100}%`, height: 6, borderRadius: 3, backgroundColor: color.deepSage }} />
         </View>
         <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, height: 44, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           {stops.map((_, i) => (
-            <View key={i} style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: i <= index ? color.white : color.lineSoft, opacity: i === 0 || i === stops.length - 1 ? 0 : 1 }} />
+            <View key={i} style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: i <= index ? color.white : color.sandSoft, opacity: i === 0 || i === stops.length - 1 ? 0 : 1 }} />
           ))}
         </View>
         <View
@@ -90,7 +90,7 @@ export function StepSlider({ stops, index, onChange, format, label }: { stops: n
             borderRadius: 14,
             backgroundColor: color.white,
             borderWidth: 2.5,
-            borderColor: color.steadyBlue,
+            borderColor: color.deepSage,
             shadowColor: color.deepTide,
             shadowOpacity: 0.12,
             shadowRadius: 4,
@@ -110,9 +110,9 @@ export function Sheet({ visible, onClose, title, children }: { visible: boolean;
       <Pressable accessibilityLabel="Close" onPress={onClose} style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(29,53,80,0.35)' }} />
       <View
         accessibilityViewIsModal
-        style={{ backgroundColor: color.cloud, borderTopLeftRadius: radius.panel, borderTopRightRadius: radius.panel, paddingHorizontal: 24, paddingTop: 10, paddingBottom: 28, gap: 16, maxHeight: '88%' }}
+        style={{ backgroundColor: color.beige, borderTopLeftRadius: radius.panel, borderTopRightRadius: radius.panel, paddingHorizontal: 24, paddingTop: 10, paddingBottom: 28, gap: 16, maxHeight: '88%' }}
       >
-        <View style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: color.lineSoft }} />
+        <View style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: color.sandSoft }} />
         <Txt v="h2" accessibilityRole="header">
           {title}
         </Txt>

@@ -60,7 +60,7 @@ Alerts should fire on **sustained** slouching past the alert point (sensitivity 
 - A calibration check that fails (the specific fix, then retry)
 - Leaving setup partway through (resume vs start over)
 - Quick recalibration from Home (about 30 seconds: steps 5→7 only)
-- Home / dashboard (not designed; the branding board shows a sample "Upright today 78%" card)
+- Home / dashboard (not designed; the branding board shows a sample "Upright today 78%" card. The prototype now builds Home without a score: see the README)
 
 ## Engineering recommendations
 - **Stack:** Expo (React Native) + TypeScript. Bluetooth later via `react-native-ble-plx`, which needs an Expo development build, not Expo Go.

@@ -2,6 +2,6 @@
   <title>Poise mark</title>
   <defs><mask id="gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="800"><rect x="0" y="0" width="600" height="800" fill="#fff"/><g fill="#000"><circle cx="136" cy="148" r="56"/><circle cx="462" cy="150" r="56"/><circle cx="102" cy="512" r="56"/></g></mask></defs>
   
-  <g fill="none" stroke="#A8C8E8" stroke-width="60" mask="url(#gaps)"><path d="M136 148 Q300 20 462 150"/><path d="M462 150 C518 222 515 405 300 436 C210 452 140 455 102 490"/><path d="M102 160 V685" stroke-linecap="round"/></g>
-  <g fill="#A8C8E8"><circle cx="136" cy="148" r="44"/><circle cx="462" cy="150" r="44"/><circle cx="102" cy="512" r="44"/></g>
+  <g fill="none" stroke="#A9BFA4" stroke-width="60" mask="url(#gaps)"><path d="M136 148 Q300 20 462 150"/><path d="M462 150 C518 222 515 405 300 436 C210 452 140 455 102 490"/><path d="M102 160 V685" stroke-linecap="round"/></g>
+  <g fill="#A9BFA4"><circle cx="136" cy="148" r="44"/><circle cx="462" cy="150" r="44"/><circle cx="102" cy="512" r="44"/></g>
 </svg>

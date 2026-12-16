@@ -6,7 +6,7 @@ export type IconName =
   | 'battery' | 'shirt' | 'wall' | 'chair' | 'info' | 'speaker' | 'back' | 'check'
   | 'close' | 'bluetooth' | 'refresh' | 'settings' | 'vibrate' | 'bell' | 'moon' | 'bolt' | 'help';
 
-export function Icon({ name, size = 22, stroke = color.steadyBlue, width = 2 }: { name: IconName; size?: number; stroke?: string; width?: number }) {
+export function Icon({ name, size = 22, stroke = color.deepSage, width = 2 }: { name: IconName; size?: number; stroke?: string; width?: number }) {
   const p = { fill: 'none', stroke, strokeWidth: width, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" style={{ flexShrink: 0 }} accessibilityElementsHidden importantForAccessibility="no">

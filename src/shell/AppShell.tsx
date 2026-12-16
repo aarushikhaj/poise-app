@@ -20,21 +20,21 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   if (!wide) {
     return (
-      <View style={{ flex: 1, backgroundColor: color.cloud }}>
+      <View style={{ flex: 1, backgroundColor: color.beige }}>
         {children}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Open demo controls"
           onPress={() => setOpen(true)}
-          style={{ position: 'absolute', top: Platform.OS === 'web' ? 10 : 44, alignSelf: 'center', flexDirection: 'row', gap: 6, alignItems: 'center', backgroundColor: color.mist, borderRadius: 999, paddingVertical: 5, paddingHorizontal: 12, opacity: 0.92 }}
+          style={{ position: 'absolute', top: Platform.OS === 'web' ? 10 : 44, alignSelf: 'center', flexDirection: 'row', gap: 6, alignItems: 'center', backgroundColor: color.sageMist, borderRadius: 999, paddingVertical: 5, paddingHorizontal: 12, opacity: 0.92 }}
         >
           <Icon name="bolt" size={14} />
-          <Txt v="small" style={{ fontFamily: font.body600, color: color.pillInk }}>
+          <Txt v="small" style={{ fontFamily: font.body600, color: color.sageInk }}>
             Demo controls
           </Txt>
         </Pressable>
         {open && (
-          <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: color.cloud, zIndex: 50 }}>
+          <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: color.beige, zIndex: 50 }}>
             <DebugPanel onClose={() => setOpen(false)} />
           </View>
         )}
@@ -44,9 +44,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const scale = Math.min(1, (height - 48) / (H + 24));
   return (
-    <View style={{ flex: 1, backgroundColor: color.mist, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 40, padding: 24 }}>
+    <View style={{ flex: 1, backgroundColor: color.sageMist, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 40, padding: 24 }}>
       <View style={{ width: 230, gap: 14, display: width >= 1180 ? 'flex' : 'none' }}>
-        <Mark height={44} gap={color.mist} />
+        <Mark height={44} gap={color.sageMist} />
         <Txt style={{ fontFamily: font.heading800, fontSize: 30, lineHeight: 34, color: color.deepTide }}>Poise setup, interactive prototype</Txt>
         <Txt v="lead">The full 10-step setup and calibration flow, with simulated sensors. Turn your sound on: steps 6 to 9 talk you through it.</Txt>
         <Txt v="small">Use the demo controls to trigger each sensor and calibration state.</Txt>
@@ -67,10 +67,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             shadowOffset: { width: 0, height: 20 },
           }}
         >
-          <View style={{ width: W, height: H, borderRadius: 44, overflow: 'hidden', backgroundColor: color.cloud }}>{children}</View>
+          <View style={{ width: W, height: H, borderRadius: 44, overflow: 'hidden', backgroundColor: color.beige }}>{children}</View>
         </View>
       </View>
-      <View style={{ width: 340, height: Math.min(H * scale + 24 * scale, height - 48), backgroundColor: color.white, borderRadius: 24, overflow: 'hidden', borderWidth: 1, borderColor: color.line }}>
+      <View style={{ width: 340, height: Math.min(H * scale + 24 * scale, height - 48), backgroundColor: color.linen, borderRadius: 24, overflow: 'hidden', borderWidth: 1, borderColor: color.sand }}>
         <ScrollView>
           <DebugPanel />
         </ScrollView>

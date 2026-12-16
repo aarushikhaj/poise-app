@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <title>Poise app icon</title>
-  <rect width="1024" height="1024" fill="#A8C8E8"/>
+  <rect width="1024" height="1024" fill="#A9BFA4"/>
   <svg x="337" y="272" width="350" height="480" viewBox="35 45 495 680">
     <defs><mask id="g2" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="800"><rect x="0" y="0" width="600" height="800" fill="#fff"/><g fill="#000"><circle cx="136" cy="148" r="56"/><circle cx="462" cy="150" r="56"/><circle cx="102" cy="512" r="56"/></g></mask></defs>
     <g fill="none" stroke="#1D3550" stroke-width="60" mask="url(#g2)"><path d="M136 148 Q300 20 462 150"/><path d="M462 150 C518 222 515 405 300 436 C210 452 140 455 102 490"/><path d="M102 160 V685" stroke-linecap="round"/></g>

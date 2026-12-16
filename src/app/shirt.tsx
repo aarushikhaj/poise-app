@@ -37,7 +37,7 @@ export default function Shirt() {
       lead="Each sensor lights up when it's detected on your body."
       footer={<Button label="Continue" disabled={!done} onPress={() => router.push('/placement')} accessibilityHint={done ? undefined : 'Available once all 6 sensors are detected on your body'} />}
     >
-      <View style={{ backgroundColor: color.mist, borderRadius: radius.panel, paddingTop: 20, paddingBottom: 16, paddingHorizontal: 12 }}>
+      <View style={{ backgroundColor: color.sageMist, borderRadius: radius.panel, paddingTop: 20, paddingBottom: 16, paddingHorizontal: 12 }}>
         <BodyMap sensors={all} buzzing={buzzing} />
       </View>
       <View style={{ flexDirection: 'row', gap: 20, justifyContent: 'center' }}>

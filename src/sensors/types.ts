@@ -35,4 +35,9 @@ export interface PostureFrame {
   tilt: Record<SensorId, Tilt>;
   /** Movement magnitude (deg/s-ish). Near 0 when still. */
   motion: number;
+  /**
+   * How much the shirt trusts this frame. The posture model is only a reading of the body,
+   * so the app shows this instead of a confident guess when it is low.
+   */
+  signal: { confidence: number; reason: 'ok' | 'moving' | 'shifted' };
 }

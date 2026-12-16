@@ -7,7 +7,7 @@ import { Txt } from './Txt';
  * The Poise "P": arc, bowl+stem, three sensor nodes with a gap ring.
  * The gap is drawn in the background colour (the SVG mask version lives in docs/assets).
  */
-export function Mark({ height = 30, ink = color.deepTide, gap = color.poiseBlue }: { height?: number; ink?: string; gap?: string }) {
+export function Mark({ height = 30, ink = color.deepTide, gap = color.sage }: { height?: number; ink?: string; gap?: string }) {
   const width = (height * 495) / 680;
   return (
     <Svg width={width} height={height} viewBox="35 45 495 680" accessibilityElementsHidden importantForAccessibility="no">
@@ -25,7 +25,7 @@ export function Mark({ height = 30, ink = color.deepTide, gap = color.poiseBlue 
   );
 }
 
-export function Lockup({ gap = color.poiseBlue }: { gap?: string }) {
+export function Lockup({ gap = color.sage }: { gap?: string }) {
   return (
     <View accessible accessibilityRole="header" accessibilityLabel="Poise" style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
       <Mark height={30} gap={gap} />

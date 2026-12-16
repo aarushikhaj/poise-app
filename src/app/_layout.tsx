@@ -22,12 +22,12 @@ export default function RootLayout() {
   useEffect(() => {
     hydrate();
   }, []);
-  if (!fontsLoaded || !ready) return <View style={{ flex: 1, backgroundColor: color.poiseBlue }} />;
+  if (!fontsLoaded || !ready) return <View style={{ flex: 1, backgroundColor: color.sage }} />;
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />
       <AppShell>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.cloud }, animation: 'slide_from_right' }} />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.beige }, animation: 'slide_from_right' }} />
       </AppShell>
     </SafeAreaProvider>
   );

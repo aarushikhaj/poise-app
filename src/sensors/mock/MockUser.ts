@@ -109,12 +109,21 @@ export class MockUser {
       motion = Math.max(motion, 12 + noise(4));
       this.jolt -= 1;
     }
+    const shifted = scenario.get().shirtShifted;
     const tilt = {} as Angles;
     for (const id of SENSOR_IDS) {
-      const wobble = this.jolt > 0 ? noise(6) : noise(0.35);
-      tilt[id] = { pitch: this.current[id].pitch + wobble, roll: this.current[id].roll + noise(0.3) };
+      const wobble = this.jolt > 0 ? noise(6) : shifted ? noise(4) : noise(0.35);
+      // A shirt that has ridden up tilts the upper pods forward: a reading that isn't the body.
+      const drift = shifted && (id === 1 || id === 6) ? 9 : 0;
+      tilt[id] = { pitch: this.current[id].pitch + wobble + drift, roll: this.current[id].roll + noise(0.3) };
     }
-    const frame: PostureFrame = { t: Date.now(), tilt, motion: motion + Math.abs(noise(0.4)) };
+    motion += Math.abs(noise(0.4));
+    const signal: PostureFrame['signal'] = shifted
+      ? { confidence: 0.3, reason: 'shifted' }
+      : motion > 6
+        ? { confidence: 0.55, reason: 'moving' }
+        : { confidence: 0.95, reason: 'ok' };
+    const frame: PostureFrame = { t: Date.now(), tilt, motion, signal };
     this.latest = frame;
     this.listeners.forEach((l) => l(frame));
   }

@@ -34,7 +34,7 @@ export default function Ready() {
         />
       }
     >
-      <View style={{ backgroundColor: color.poiseBlue, borderRadius: radius.panel, height: 190, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ backgroundColor: color.sage, borderRadius: radius.panel, height: 190, alignItems: 'center', justifyContent: 'center' }}>
         <GetReadyScene />
       </View>
       <View style={{ gap: 12 }}>
@@ -47,7 +47,7 @@ export default function Ready() {
           </View>
         ))}
       </View>
-      <View style={{ backgroundColor: color.mist, borderRadius: radius.card, paddingVertical: 14, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <View style={{ backgroundColor: color.sageMist, borderRadius: radius.card, paddingVertical: 14, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <Icon name="speaker" />
         <View style={{ flex: 1, gap: 2 }}>
           <Txt v="label">Voice guidance</Txt>

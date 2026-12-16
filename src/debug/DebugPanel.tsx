@@ -6,7 +6,7 @@ import { Icon } from '../components/Icon';
 import { Txt } from '../components/Txt';
 import { DEFAULT_SCENARIO, scenario, type DemoScenario } from '../sensors/mock/scenario';
 import { SENSOR_IDS, type SensorId } from '../sensors/types';
-import { app, resetApp } from '../state/app';
+import { app, clearJournal, resetApp } from '../state/app';
 import { useStore } from '../state/emitter';
 import { mock } from '../state/services';
 import { hush } from '../state/voice';
@@ -24,6 +24,7 @@ const STEPS: { label: string; path: string; prep?: 'reset' | 'connect' | 'ready'
   { label: '9 Test alert', path: '/test-alert', prep: 'ready' },
   { label: '10 Preferences', path: '/preferences', prep: 'ready' },
   { label: 'Home', path: '/home', prep: 'ready' },
+  { label: 'Your week', path: '/history', prep: 'ready' },
 ];
 
 function Chip({ label, on, onPress, id }: { label: string; on: boolean; onPress: () => void; id?: string }) {
@@ -37,7 +38,7 @@ function Chip({ label, on, onPress, id }: { label: string; on: boolean; onPress:
         paddingVertical: 7,
         paddingHorizontal: 11,
         borderRadius: 999,
-        backgroundColor: on ? color.deepTide : hovered ? color.line : color.mist,
+        backgroundColor: on ? color.deepTide : hovered ? color.sand : color.sageMist,
         minHeight: 32,
         justifyContent: 'center',
         alignSelf: 'flex-start',
@@ -52,7 +53,7 @@ function Chip({ label, on, onPress, id }: { label: string; on: boolean; onPress:
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
-    <View style={{ gap: 8, paddingVertical: 14, borderTopWidth: 1, borderTopColor: color.line }}>
+    <View style={{ gap: 8, paddingVertical: 14, borderTopWidth: 1, borderTopColor: color.sand }}>
       <Txt v="labelSm">{title}</Txt>
       {hint && <Txt v="small">{hint}</Txt>}
       {children}
@@ -62,12 +63,12 @@ function Section({ title, hint, children }: { title: string; hint?: string; chil
 
 const Row = ({ children }: { children: ReactNode }) => <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>{children}</View>;
 
-function SensorPick({ k, value }: { k: keyof DemoScenario; value: SensorId | null }) {
+function SensorPick({ k, value, tag = k }: { k: keyof DemoScenario; value: SensorId | null; tag?: string }) {
   return (
     <Row>
-      <Chip id={`dbg-${k}-none`} label="None" on={value == null} onPress={() => scenario.set((s) => ({ ...s, [k]: null }))} />
+      <Chip id={`dbg-${tag}-none`} label="None" on={value == null} onPress={() => scenario.set((s) => ({ ...s, [k]: null }))} />
       {SENSOR_IDS.map((id) => (
-        <Chip key={id} id={`dbg-${k}-${id}`} label={String(id)} on={value === id} onPress={() => scenario.set((s) => ({ ...s, [k]: id }))} />
+        <Chip key={id} id={`dbg-${tag}-${id}`} label={String(id)} on={value === id} onPress={() => scenario.set((s) => ({ ...s, [k]: id }))} />
       ))}
     </Row>
   );
@@ -99,7 +100,7 @@ export function DebugPanel({ onClose }: { onClose?: () => void }) {
   const go = (p: (typeof STEPS)[number]) => {
     hush();
     prep(p.prep);
-    if (p.path === '/home') app.set((s) => ({ ...s, setupComplete: true, mode: 'full' }));
+    if (p.path === '/home' || p.path === '/history') app.set((s) => ({ ...s, setupComplete: true, mode: 'full' }));
     else if (p.path === '/') app.set((s) => ({ ...s, setupComplete: false, mode: 'full' }));
     else app.set((s) => ({ ...s, mode: 'full' }));
     router.replace(p.path as never);
@@ -169,7 +170,7 @@ export function DebugPanel({ onClose }: { onClose?: () => void }) {
         </View>
       </Section>
 
-      <Section title="Wearer posture" hint="Use on Home to trigger a slouch alert.">
+      <Section title="Wearer posture" hint="Use on Home: Slouch triggers a nudge after the delay.">
         <Row>
           {(['sitting', 'slouch', 'wall', 'idle'] as const).map((p) => (
             <Chip key={p} id={`dbg-pose-${p}`} label={p === 'wall' ? 'Standing' : p === 'idle' ? 'Relaxed' : p[0].toUpperCase() + p.slice(1)} on={pose === p} onPress={() => mock.user.setPose(p)} />
@@ -178,6 +179,15 @@ export function DebugPanel({ onClose }: { onClose?: () => void }) {
         <ToggleRow label="Fast alerts (delay ÷ 10)" value={sc.fastAlerts} onChange={(v) => scenario.set((s) => ({ ...s, fastAlerts: v }))} />
         <ToggleRow label="Ignore quiet hours" value={sc.ignoreQuietHours} onChange={(v) => scenario.set((s) => ({ ...s, ignoreQuietHours: v }))} />
         <ToggleRow label="Voice guidance" value={st.voiceOn} onChange={(v) => app.set((s) => ({ ...s, voiceOn: v }))} />
+      </Section>
+
+      <Section title="Reading quality (Home)" hint="An unsure reading greys the live bar and never nudges.">
+        <ToggleRow label="Shirt has ridden up" value={sc.shirtShifted} onChange={(v) => scenario.set((s) => ({ ...s, shirtShifted: v }))} />
+        <Txt v="small">Pod off the body</Txt>
+        <SensorPick k="neverOnBody" tag="podOff" value={sc.neverOnBody} />
+        <View style={{ paddingTop: 4 }}>
+          <Chip id="dbg-clear-journal" label="Clear nudge replies and check-ins" on={false} onPress={clearJournal} />
+        </View>
       </Section>
 
       <Section title="Start over">

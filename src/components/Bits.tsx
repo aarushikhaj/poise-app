@@ -13,7 +13,7 @@ export function InfoNote({ children, icon = 'info', tone = 'mist' }: { children:
     <View
       accessibilityRole={strong ? 'alert' : undefined}
       style={{
-        backgroundColor: strong ? color.white : color.mist,
+        backgroundColor: strong ? color.linen : color.sageMist,
         borderWidth: strong ? 2 : 0,
         borderColor: color.deepTide,
         borderRadius: 14,
@@ -25,7 +25,7 @@ export function InfoNote({ children, icon = 'info', tone = 'mist' }: { children:
       }}
     >
       <View style={{ paddingTop: 1 }}>
-        <Icon name={icon} size={18} stroke={strong ? color.deepTide : color.steadyBlue} />
+        <Icon name={icon} size={18} stroke={strong ? color.deepTide : color.deepSage} />
       </View>
       <View style={{ flex: 1, gap: 6 }}>{typeof children === 'string' ? <Txt v="note">{children}</Txt> : children}</View>
     </View>
@@ -48,7 +48,7 @@ export function Toggle({ value, onChange, label }: { value: boolean; onChange: (
         width: 52,
         height: 30,
         borderRadius: 15,
-        backgroundColor: value ? color.steadyBlue : color.lineSoft,
+        backgroundColor: value ? color.deepSage : color.sandSoft,
         padding: 3,
         justifyContent: 'center',
       }}
@@ -67,10 +67,16 @@ export function Toggle({ value, onChange, label }: { value: boolean; onChange: (
 }
 
 export function Pill({ label, tone = 'good', style }: { label: string; tone?: 'good' | 'fix' | 'brand' | 'quiet'; style?: StyleProp<ViewStyle> }) {
-  const bg = { good: color.mist, fix: color.deepTide, brand: color.poiseBlue, quiet: color.white }[tone];
-  const fg = { good: color.pillInk, fix: color.white, brand: color.deepTide, quiet: color.slate }[tone];
+  const bg = { good: color.sageMist, fix: color.deepTide, brand: color.sage, quiet: color.linen }[tone];
+  const fg = { good: color.sageInk, fix: color.white, brand: color.deepTide, quiet: color.slate }[tone];
   return (
-    <View style={[{ backgroundColor: bg, borderRadius: radius.pill, paddingVertical: 5, paddingHorizontal: 11 }, style]}>
+    <View
+      style={[
+        { backgroundColor: bg, borderRadius: radius.pill, paddingVertical: 5, paddingHorizontal: 11 },
+        tone === 'quiet' && { borderWidth: 1, borderStyle: 'dashed', borderColor: color.slate, paddingVertical: 4, paddingHorizontal: 10 },
+        style,
+      ]}
+    >
       <Txt v="small" style={{ fontFamily: font.body600, color: fg }}>
         {label}
       </Txt>
@@ -79,7 +85,7 @@ export function Pill({ label, tone = 'good', style }: { label: string; tone?: 'g
 }
 
 /** Navy arc on a mist track, as in the pairing banner. */
-export function ProgressRing({ value, size = 52, stroke = 6, track = color.mist, ink = color.deepTide }: { value: number; size?: number; stroke?: number; track?: string; ink?: string }) {
+export function ProgressRing({ value, size = 52, stroke = 6, track = color.sageMist, ink = color.deepTide }: { value: number; size?: number; stroke?: number; track?: string; ink?: string }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   return (
@@ -107,7 +113,7 @@ export function StatusBanner({ value, title, sub }: { value: number; title: stri
     <View
       accessibilityRole="summary"
       accessibilityLiveRegion="polite"
-      style={{ backgroundColor: color.poiseBlue, borderRadius: radius.banner, paddingVertical: 14, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', gap: 16 }}
+      style={{ backgroundColor: color.sage, borderRadius: radius.banner, paddingVertical: 14, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', gap: 16 }}
     >
       <ProgressRing value={value} />
       <View style={{ gap: 2, flex: 1 }}>
@@ -123,7 +129,7 @@ export function StatusBanner({ value, title, sub }: { value: number; title: stri
 /** A 22px Steady Blue circle with a white check. */
 export function CheckBadge({ size = 22 }: { size?: number }) {
   return (
-    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color.steadyBlue, alignItems: 'center', justifyContent: 'center' }}>
+    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color.deepSage, alignItems: 'center', justifyContent: 'center' }}>
       <Icon name="check" size={size * 0.55} stroke={color.white} width={3.5} />
     </View>
   );
@@ -137,7 +143,7 @@ export function NumberNode({ n, size = 30, tone = 'navy' }: { n: number | string
         width: size,
         height: size,
         borderRadius: size / 2,
-        backgroundColor: tone === 'navy' ? color.deepTide : color.steadyBlue,
+        backgroundColor: tone === 'navy' ? color.deepTide : color.deepSage,
         alignItems: 'center',
         justifyContent: 'center',
       }}
@@ -150,7 +156,7 @@ export function NumberNode({ n, size = 30, tone = 'navy' }: { n: number | string
 /** Tile on the Welcome grid. */
 export function Tile({ icon, label }: { icon: IconName; label: string }) {
   return (
-    <View style={{ flex: 1, backgroundColor: color.mist, borderRadius: radius.card, padding: 14, gap: 8, minHeight: 74 }}>
+    <View style={{ flex: 1, backgroundColor: color.sageMist, borderRadius: radius.card, padding: 14, gap: 8, minHeight: 74 }}>
       <Icon name={icon} />
       <Txt v="labelSm">{label}</Txt>
     </View>
@@ -164,7 +170,7 @@ export function VoiceCaption() {
   return (
     <View
       accessibilityLiveRegion="polite"
-      style={{ flexDirection: 'row', gap: 10, alignItems: 'center', alignSelf: 'center', backgroundColor: color.mist, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 14, maxWidth: '100%' }}
+      style={{ flexDirection: 'row', gap: 10, alignItems: 'center', alignSelf: 'center', backgroundColor: color.sageMist, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 14, maxWidth: '100%' }}
     >
       <Icon name="speaker" size={18} />
       <Txt v="note" style={{ flexShrink: 1, color: color.deepTide }} numberOfLines={3}>
@@ -175,14 +181,15 @@ export function VoiceCaption() {
 }
 
 /** White row card (placement rows, settings rows). */
-export function Card({ children, emphasis, style }: { children: ReactNode; emphasis?: boolean; style?: StyleProp<ViewStyle> }) {
+export function Card({ children, emphasis, style, testID }: { children: ReactNode; emphasis?: boolean; style?: StyleProp<ViewStyle>; testID?: string }) {
   return (
     <View
+      testID={testID}
       style={[
         {
-          backgroundColor: color.white,
+          backgroundColor: color.linen,
           borderWidth: emphasis ? 2 : 1,
-          borderColor: emphasis ? color.deepTide : color.line,
+          borderColor: emphasis ? color.deepTide : color.sand,
           borderRadius: radius.card,
           paddingVertical: emphasis ? 10 : 11,
           paddingHorizontal: emphasis ? 13 : 14,

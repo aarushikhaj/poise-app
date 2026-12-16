@@ -21,7 +21,7 @@ export default function Welcome() {
     <Screen bare gap={0}>
       <View
         style={{
-          backgroundColor: color.poiseBlue,
+          backgroundColor: color.sage,
           borderBottomLeftRadius: radius.hero,
           borderBottomRightRadius: radius.hero,
           paddingTop: Math.max(60, insets.top + 20),

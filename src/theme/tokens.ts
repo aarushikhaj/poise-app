@@ -1,18 +1,25 @@
 // Values from docs/design-tokens.json. Keep in sync with DESIGN.md.
 export const color = {
-  poiseBlue: '#A8C8E8',
-  mist: '#E6F0F9',
+  /** Brand colour: hero panels, banners, illustration fills, app icon. Never text. */
+  sage: '#A9BFA4',
+  /** Soft fills: tiles, info notes, back button, "Good" pills. */
+  sageMist: '#E4EBDF',
+  /** All main text, primary buttons, sensor nodes, strong emphasis. */
   deepTide: '#1D3550',
-  steadyBlue: '#4A78A8',
+  /** "Active": progress, check badges, toggles, step numbers, text links. */
+  deepSage: '#4E6B52',
   brushedSteel: '#B9C1C9',
-  cloud: '#FAFCFE',
+  /** Screen background. */
+  beige: '#F4EEE3',
+  /** Cards and sheets on top of beige. */
+  linen: '#FBF8F2',
   slate: '#4F6680',
-  line: '#D5E2EF',
-  lineSoft: '#C9DCEF',
-  pillInk: '#2F5A86',
+  sand: '#E3D9C6',
+  sandSoft: '#D9CDB6',
+  /** Text on the "Good" pill (on sageMist). */
+  sageInk: '#3D5A41',
   white: '#FFFFFF',
 } as const;
-
 export const space = { screenX: 24, screenTop: 52, screenBottom: 28, section: 18, tight: 8, cardPad: 14 } as const;
 export const radius = { button: 14, card: 16, banner: 20, panel: 24, hero: 36, pill: 999, progress: 3 } as const;
 export const size = { frame: [390, 844] as const, backButton: 40, progressBar: 6, node: 30, checkBadge: 22 } as const;

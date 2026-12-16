@@ -30,14 +30,14 @@ export function CountdownRing({ ui, size = 236 }: { ui: CaptureUi; size?: number
   return (
     <Animated.View accessible accessibilityLabel={label} accessibilityLiveRegion="assertive" style={{ alignSelf: 'center', width: size, height: size, transform: [{ scale: pop }] }}>
       <Svg width={size} height={size}>
-        <Circle cx={size / 2} cy={size / 2} r={r} fill={ui.kind === 'done' ? color.poiseBlue : color.white} stroke={color.mist} strokeWidth={stroke} />
+        <Circle cx={size / 2} cy={size / 2} r={r} fill={ui.kind === 'done' ? color.sage : color.linen} stroke={color.sageMist} strokeWidth={stroke} />
         {progress > 0 && (
           <Circle
             cx={size / 2}
             cy={size / 2}
             r={r}
             fill="none"
-            stroke={ui.kind === 'done' ? color.deepTide : color.steadyBlue}
+            stroke={ui.kind === 'done' ? color.deepTide : color.deepSage}
             strokeWidth={stroke}
             strokeLinecap="round"
             strokeDasharray={`${c * progress} ${c}`}
@@ -70,7 +70,7 @@ export function CountdownRing({ ui, size = 236 }: { ui: CaptureUi; size?: number
         )}
         {ui.kind === 'settle' &&
           (ui.listening ? (
-            <Icon name="speaker" size={Math.round(size * 0.3)} stroke={color.steadyBlue} width={1.8} />
+            <Icon name="speaker" size={Math.round(size * 0.3)} stroke={color.deepSage} width={1.8} />
           ) : (
             <Txt style={{ fontFamily: font.heading800, fontSize: Math.round(size * 0.13), color: color.deepTide }}>Ready</Txt>
           ))}
@@ -96,9 +96,9 @@ export function Checklist({ items, active, done }: { items: string[]; active: nu
               flexGrow: 1,
               minHeight: 54,
               borderRadius: radius.card,
-              backgroundColor: current ? color.poiseBlue : on ? color.mist : color.white,
+              backgroundColor: current ? color.sage : on ? color.sageMist : color.linen,
               borderWidth: on ? 0 : 1.5,
-              borderColor: color.lineSoft,
+              borderColor: color.sandSoft,
               flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'center',
@@ -117,20 +117,21 @@ export function Checklist({ items, active, done }: { items: string[]; active: nu
 }
 
 /** Upright → Alert point → Slouched, with an optional live marker. */
-export function RangeBar({ alertFrac, liveFrac, rangeDeg }: { alertFrac: number; liveFrac?: number | null; rangeDeg?: number }) {
+/** `unsure`: the reading can't be trusted right now, so the bar greys out and the live marker goes. */
+export function RangeBar({ alertFrac, liveFrac, rangeDeg, unsure }: { alertFrac: number; liveFrac?: number | null; rangeDeg?: number; unsure?: boolean }) {
   return (
     <View
       accessible
       accessibilityLabel={`Your range${rangeDeg ? `, ${Math.round(rangeDeg)} degrees` : ''}. Alert point at ${Math.round(alertFrac * 100)} percent of the way to slouched.`}
       style={{ gap: 8 }}
     >
-      <View style={{ height: 40, justifyContent: 'center' }}>
-        <View style={{ height: 14, borderRadius: 7, backgroundColor: color.mist, overflow: 'hidden', flexDirection: 'row' }}>
-          <View style={{ width: `${alertFrac * 100}%`, backgroundColor: color.poiseBlue }} />
+      <View style={{ height: 40, justifyContent: 'center', opacity: unsure ? 0.35 : 1 }}>
+        <View style={{ height: 14, borderRadius: 7, backgroundColor: color.sageMist, overflow: 'hidden', flexDirection: 'row' }}>
+          <View style={{ width: `${alertFrac * 100}%`, backgroundColor: color.sage }} />
           <View style={{ flex: 1, backgroundColor: color.deepTide }} />
         </View>
-        <View style={{ position: 'absolute', left: `${alertFrac * 100}%`, marginLeft: -2, top: 4, width: 4, height: 32, borderRadius: 2, backgroundColor: color.steadyBlue }} />
-        {liveFrac != null && (
+        <View style={{ position: 'absolute', left: `${alertFrac * 100}%`, marginLeft: -2, top: 4, width: 4, height: 32, borderRadius: 2, backgroundColor: color.deepSage }} />
+        {liveFrac != null && !unsure && (
           <View
             style={{
               position: 'absolute',
@@ -148,7 +149,7 @@ export function RangeBar({ alertFrac, liveFrac, rangeDeg }: { alertFrac: number;
       </View>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
         <Txt v="meta">Upright</Txt>
-        <Txt v="meta" style={{ color: color.steadyBlue }}>
+        <Txt v="meta" style={{ color: color.deepSage }}>
           Alert point
         </Txt>
         <Txt v="meta">Slouched</Txt>

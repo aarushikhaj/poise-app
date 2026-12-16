@@ -11,6 +11,7 @@ export function Button({
   disabled,
   style,
   accessibilityHint,
+  testID,
 }: {
   label: string;
   onPress?: () => void;
@@ -18,9 +19,11 @@ export function Button({
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
   accessibilityHint?: string;
+  testID?: string;
 }) {
   return (
     <Pressable
+      testID={testID}
       accessibilityRole="button"
       accessibilityState={{ disabled: !!disabled }}
       accessibilityHint={accessibilityHint}
@@ -28,15 +31,15 @@ export function Button({
       onPress={onPress}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
         kind === 'primary' && {
-          backgroundColor: disabled ? color.lineSoft : color.deepTide,
+          backgroundColor: disabled ? color.sandSoft : color.deepTide,
           borderRadius: radius.button,
           paddingVertical: 16,
           paddingHorizontal: 16,
         },
         kind === 'secondary' && {
-          backgroundColor: color.cloud,
+          backgroundColor: color.beige,
           borderWidth: 2,
-          borderColor: disabled ? color.lineSoft : color.deepTide,
+          borderColor: disabled ? color.sandSoft : color.deepTide,
           borderRadius: radius.button,
           paddingVertical: 14,
           paddingHorizontal: 14,
@@ -51,7 +54,7 @@ export function Button({
         v={kind === 'text' ? 'labelSm' : 'button'}
         style={{
           color:
-            kind === 'primary' ? (disabled ? color.slate : color.white) : kind === 'secondary' ? (disabled ? color.slate : color.deepTide) : color.steadyBlue,
+            kind === 'primary' ? (disabled ? color.slate : color.white) : kind === 'secondary' ? (disabled ? color.slate : color.deepTide) : color.deepSage,
           textAlign: 'center',
         }}
       >

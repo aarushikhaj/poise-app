@@ -27,7 +27,7 @@ export function SetupHeader({ step, onBack }: { step: number; onBack?: () => voi
             width: 40,
             height: 40,
             borderRadius: 20,
-            backgroundColor: color.mist,
+            backgroundColor: color.sageMist,
             alignItems: 'center',
             justifyContent: 'center',
             opacity: pressed ? 0.8 : 1,
@@ -41,9 +41,9 @@ export function SetupHeader({ step, onBack }: { step: number; onBack?: () => voi
         accessibilityRole="progressbar"
         accessibilityLabel={label}
         accessibilityValue={{ min: 0, max: total, now: n }}
-        style={{ height: 6, backgroundColor: color.line, borderRadius: radius.progress }}
+        style={{ height: 6, backgroundColor: color.sand, borderRadius: radius.progress }}
       >
-        <View style={{ width: `${(n / total) * 100}%`, height: 6, backgroundColor: color.steadyBlue, borderRadius: radius.progress }} />
+        <View style={{ width: `${(n / total) * 100}%`, height: 6, backgroundColor: color.deepSage, borderRadius: radius.progress }} />
       </View>
     </View>
   );
@@ -74,7 +74,7 @@ export function Screen({
 }) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={{ flex: 1, backgroundColor: color.cloud }}>
+    <View style={{ flex: 1, backgroundColor: color.beige }}>
       <ScrollView
         contentContainerStyle={{
           flexGrow: 1,

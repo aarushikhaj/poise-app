@@ -20,7 +20,8 @@ The design handoff (brand, tokens, reference screens, product spec) lives in [`d
 | 8 | Slouch capture | **Required.** Doubles as a check that the sitting baseline wasn't already slouched |
 | 9 | Test the alert | Slouch → sensor 1 buzzes → "Did you feel it?" |
 | 10 | Alert preferences | Type, delay (30 s – 5 min), sensitivity, quiet hours |
-| – | Home | Live posture vs. your alert point, sustained-slouch nudges, sensor batteries, quick recalibrate |
+| – | Home | Today as a pattern, a "Check in" on the shirt's live reading, nudges you can answer, how your back feels, sensors, quick recalibrate |
+| – | Your week | Seven days as patterns, with how you felt beside what the shirt read |
 
 Steps 6–9 are designed to be used from ~6 ft away: large type, a big countdown ring, and every instruction spoken (`expo-speech`) and captioned.
 
@@ -34,6 +35,20 @@ Steps 6–9 are designed to be used from ~6 ft away: large type, a big countdown
 Each failure speaks one specific fix, then retries.
 
 Alerts fire on **sustained** slouching past the alert point (sensitivity sets where, delay sets how long), not on any movement.
+
+## What Home shows, and why
+
+Home follows two DRS2026 papers: *Questioning one's body* (people over-trust body sensors, force their bodies to match the data, and start doubting themselves) and *Tangible conversations for uncertain futures* (uncertainty can be named and talked about, and people need things they can come back to). In practice:
+
+- **The live reading is a check-in, not a mirror.** The live bar is hidden by default. "Check in" first asks you to notice your shoulders, then shows the reading for 20 seconds and folds it away. Nudges stay the main live channel.
+- **It's labelled as the shirt's reading, and it says when it isn't sure.** "What the shirt reads" shows Reading clearly, Settling (you're moving) or Not sure (a pod is off the body or disconnected, or the shirt has ridden up). An unsure reading greys out the bar, hides the live marker and never triggers a nudge (`src/calibration/quality.ts`).
+- **Nudges ask about your body first.** For example: "Notice your shoulders. How do they feel?" Tapping one shows the reading.
+- **You can disagree.** Each nudge offers "Felt fine" (no nudges for 20 minutes) and "That's not me" (the shirt misread you). Two misreads since the last calibration suggest a quick recalibration. Two "felt fine" replies in a day suggest Gentle sensitivity.
+- **No score.** Today and the week are described in words ("Most of your time past the alert point was around 2–4 PM") with a 15-minute strip of the day. There are no percentages, streaks or grades.
+- **Gaps stay gaps.** Time the shirt couldn't read appears as dashed, empty columns, never filled in. The app says how much of the day it actually read.
+- **How you felt sits beside the data.** "How's your back today?" (Easy / Okay / Stiff / Sore) is shown next to the shirt's reading for that day. When the two don't line up, the app points that out without deciding which one is right.
+
+History is sample data (`src/history/week.ts`). The live demo adds your own nudges and check-ins, which are stored on the device.
 
 ## Run it
 
@@ -55,6 +70,8 @@ The sensors and the wearer are simulated (`src/sensors/mock/`). By default the d
 - make the next standing / sitting / slouch capture fail a specific check
 - "Move now" to restart a countdown
 - set the wearer's posture (e.g. slouch on Home to trigger a nudge)
+- on Home: make the shirt ride up, or take a pod off the body, to see the unsure reading
+- clear nudge replies and check-ins
 - reset everything
 
 ## Architecture
@@ -65,7 +82,8 @@ src/
   sensors/
     SensorService.ts   the interface all hardware access goes through
     mock/              MockSensorService, MockUser (simulated wearer), DemoScenario
-  calibration/         checks, alert model, the hands-free capture state machine
+  calibration/         checks, alert model, reading quality, the hands-free capture state machine
+  history/             the week of posture history (sample data) and its summaries
   components/          design-system components (DESIGN.md §5)
   illustrations/       SVG scenes (reused from the reference HTML + new ones for 8–9)
   state/               app state (persisted), voice, hooks

@@ -49,7 +49,7 @@ export default function Preferences() {
       }
     >
       {editing && (
-        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} style={{ position: 'absolute', top: 52, left: 24, width: 40, height: 40, borderRadius: 20, backgroundColor: color.mist, alignItems: 'center', justifyContent: 'center' }}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={() => router.back()} style={{ position: 'absolute', top: 52, left: 24, width: 40, height: 40, borderRadius: 20, backgroundColor: color.sageMist, alignItems: 'center', justifyContent: 'center' }}>
           <Icon name="back" size={20} stroke={color.deepTide} width={2.2} />
         </Pressable>
       )}
