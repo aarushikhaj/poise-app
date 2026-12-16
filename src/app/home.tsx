@@ -4,7 +4,7 @@ import { Animated, Easing, Pressable, View } from 'react-native';
 import { Card, Pill } from '../components/Bits';
 import { Button } from '../components/Button';
 import { Label } from '../components/Controls';
-import { DayStrip, DayStripKey } from '../components/DayStrip';
+import { DayPair } from '../components/DayPair';
 import { FeelGlyph } from '../components/FeelGlyph';
 import { RangeBar } from '../components/FarView';
 import { Icon } from '../components/Icon';
@@ -15,7 +15,7 @@ import { Txt } from '../components/Txt';
 import { alertModel, fmtHour, inQuietHours } from '../calibration/alerts';
 import { postureScore } from '../calibration/checks';
 import { readingQuality } from '../calibration/quality';
-import { FEEL_LABEL, compareToUsual, feelNote, fmtDuration, heaviestWindow, measuredMin, sampleWeek } from '../history/week';
+import { FEEL_LABEL, compareToUsual, feelNote, fmtDuration, gapCount, heaviestWindow, measuredMin, sampleWeek } from '../history/week';
 import { scenario } from '../sensors/mock/scenario';
 import { LOW_BATTERY } from '../sensors/types';
 import { app, dateKey, logNudge, replyToNudge, setFeeling, updatePrefs, type Feel } from '../state/app';
@@ -137,6 +137,8 @@ export default function Home() {
   const feltFineToday = state.journal.nudges.filter((n) => n.reply === 'feltFine' && dateKey(new Date(n.t)) === todayKey).length;
   const nudgesToday = today.nudges + state.journal.nudges.filter((n) => dateKey(new Date(n.t)) === todayKey).length;
   const win = heaviestWindow(today);
+  const todayFeel = state.journal.feelings[todayKey];
+  const todayNote = todayFeel ? feelNote(compareToUsual(today, week), todayFeel) : null;
 
   const ambient = quiet
     ? `Quiet hours. Nudges are paused until ${fmtHour(state.prefs.quietEnd)}.`
@@ -199,18 +201,18 @@ export default function Home() {
                 </Txt>
               )}
               {clear && slouching && !alerted.current && !quiet && !easing && <Txt v="note">A nudge in {alertIn}s if you stay here.</Txt>}
-              <View testID="today-data" style={{ backgroundColor: color.sage, borderRadius: radius.banner, padding: 16, gap: 10, marginTop: 4 }}>
-                <Txt v="overline" style={{ color: color.deepTide }}>
-                  Today so far · sample data
-                </Txt>
-                <Txt v="h2" style={{ fontSize: 18, lineHeight: 23 }}>
-                  Most of your time past the alert point was around {win.label}.
-                </Txt>
-                <Txt v="labelSm" style={{ fontFamily: font.body400 }}>
-                  The shirt read {fmtDuration(measuredMin(today))} of your day · {nudgesToday} {nudgesToday === 1 ? 'nudge' : 'nudges'}
-                </Txt>
-                <DayStrip day={today} onSage height={36} />
-                <DayStripKey onSage />
+              <View testID="today-data" style={{ backgroundColor: color.linen, borderWidth: 1, borderColor: color.sand, borderRadius: radius.banner, padding: 14, gap: 10, marginTop: 4 }}>
+                <Txt v="overline">Today so far · sample data</Txt>
+                <DayPair
+                  feel={todayFeel}
+                  window={win.label}
+                  readMin={measuredMin(today)}
+                  nudges={nudgesToday}
+                  gaps={gapCount(today)}
+                  mismatch={todayFeel && todayNote?.mismatch ? todayNote.text : null}
+                  noFeelHint="Answer above"
+                  fmtDuration={fmtDuration}
+                />
               </View>
               <Pressable testID="look-back" accessibilityRole="link" onPress={() => router.push('/history')} style={{ flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', minHeight: 44 }}>
                 <Txt v="labelSm" style={{ color: color.deepSage }}>Look back over your week</Txt>

@@ -21,7 +21,7 @@ The design handoff (brand, tokens, reference screens, product spec) lives in [`d
 | 9 | Test the alert | Slouch → sensor 1 buzzes → "Did you feel it?" |
 | 10 | Alert preferences | Type, delay (30 s – 5 min), sensitivity, quiet hours |
 | – | Home | "How's your back today?" first, then a "Check in" (a 5-second breath, then the sensor reading and today's data), nudges you can answer, sensors, quick recalibrate |
-| – | Your week | Seven days in words, with how you felt beside what the shirt read. No graphs |
+| – | Your week | Each day as two sides: "You felt" and "The shirt read" (the time you slouched most, time read, nudges, gaps). A ≠ marks days where they disagree. No graphs |
 | – | Settings → Detailed data | The day-by-day 15-minute graphs, and export as CSV |
 
 Steps 6–9 are designed to be used from ~6 ft away: large type, a big countdown ring, and every instruction spoken (`expo-speech`) and captioned.
@@ -46,9 +46,9 @@ Home follows two DRS2026 papers: *Questioning one's body* (people over-trust bod
 - **It's labelled as the shirt's reading, and it says when it isn't sure.** "Current sensor reading" shows Reading clearly, Settling (you're moving) or Not sure (a pod is off the body or disconnected, or the shirt has ridden up). An unsure reading greys out the bar, hides the live marker and never triggers a nudge (`src/calibration/quality.ts`).
 - **Nudges ask about your body first.** For example: "Notice your shoulders. How do they feel?" Tapping one shows the reading.
 - **You can disagree.** Each nudge offers "Felt fine" (no nudges for 20 minutes) and "That's not me" (the shirt misread you). Two misreads since the last calibration suggest a quick recalibration. Two "felt fine" replies in a day suggest Gentle sensitivity.
-- **No score, and less data by default.** Today and the week are described in words ("Most of your time past the alert point was around 2–4 PM"). There are no percentages, streaks or grades. The detailed 15-minute graphs live in Settings → Detailed data, which can also export a CSV.
-- **Gaps stay gaps.** Time the shirt couldn't read appears as dashed, empty columns, never filled in. The app says how much of the day it actually read.
-- **How you felt sits beside the data.** "How's your back today?" (Easy / Okay / Stiff / Sore, each with a small figure) is shown next to the shirt's reading for that day. When the two don't line up, the app points that out without deciding which one is right.
+- **No score, and less data by default.** Today and the week are described in words ("Slouched most 2–4 PM"). There are no percentages, streaks or grades. The only graphs in the app are the detailed 15-minute ones in Settings → Detailed data, which can also export a CSV.
+- **Gaps stay gaps.** Time the shirt couldn't read is counted as gaps (and appears as dashed, empty columns in Detailed data), never filled in. The app says how much of the day it actually read.
+- **How you felt sits beside the data.** "How's your back today?" (Easy / Okay / Stiff / Sore, each with a small figure) is shown next to the shirt's reading for that day, on Home and in Your week, in the same "You felt / The shirt read" layout (`src/components/DayPair.tsx`). When the two don't line up, a ≠ and a short note point that out without deciding which one is right.
 
 History is sample data (`src/history/week.ts`). The live demo adds your own nudges and check-ins, which are stored on the device.
 

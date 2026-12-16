@@ -132,9 +132,9 @@ export function compareToUsual(d: Day, week: Day[]): Compared {
 export function weekPattern(week: Day[]) {
   const afternoons = week.filter((d) => heaviestWindow(d).from >= 12).length;
   const mornings = week.length - afternoons;
-  if (afternoons >= Math.ceil(week.length * 0.6)) return `Afternoons were your heavier time on ${afternoons} of ${week.length} days.`;
-  if (mornings >= Math.ceil(week.length * 0.6)) return `Mornings were your heavier time on ${mornings} of ${week.length} days.`;
-  return 'Your heavier times moved around this week.';
+  if (afternoons >= Math.ceil(week.length * 0.6)) return `You slouched most in the afternoon on ${afternoons} of ${week.length} days.`;
+  if (mornings >= Math.ceil(week.length * 0.6)) return `You slouched most in the morning on ${mornings} of ${week.length} days.`;
+  return "The time you slouched most moved around this week.";
 }
 
 export const FEEL_LABEL: Record<Feel, string> = { easy: 'Easy', okay: 'Okay', stiff: 'Stiff', sore: 'Sore' };

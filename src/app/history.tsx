@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, View } from 'react-native';
-import { Card, Pill } from '../components/Bits';
+import { Card } from '../components/Bits';
+import { DayPair } from '../components/DayPair';
 import { Icon } from '../components/Icon';
 import { Screen } from '../components/Screen';
 import { Txt } from '../components/Txt';
 import {
-  FEEL_LABEL,
   compareToUsual,
   feelNote,
   fmtDuration,
@@ -23,6 +23,8 @@ import { useStore } from '../state/emitter';
 import { color, font, radius } from '../theme/tokens';
 
 const DAY_NAME = new Intl.DateTimeFormat('en', { weekday: 'short', day: 'numeric', month: 'short' });
+const DAY_LONG = new Intl.DateTimeFormat('en', { weekday: 'long' });
+const DAY_DATE = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short' });
 
 /**
  * Look back: a week as patterns and words, with how the wearer felt beside what the shirt read.
@@ -85,23 +87,26 @@ export default function History() {
         const gaps = gapCount(d);
         const n = nudgesOn(d);
         return (
-          <Card key={d.key} style={{ gap: 10, paddingVertical: 14 }} testID={`day-${d.key === todayKey ? 'today' : d.key}`}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-              <Txt v="label">{d.key === todayKey ? 'Today' : DAY_NAME.format(d.date)}</Txt>
-              {feel ? <Pill label={`Felt ${FEEL_LABEL[feel].toLowerCase()}`} tone="brand" /> : <Pill label="No check-in" tone="quiet" />}
+          <Card key={d.key} style={{ gap: 12, paddingVertical: 14 }} testID={`day-${d.key === todayKey ? 'today' : d.key}`}>
+            <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+              <Txt v="h2" style={{ fontSize: 17, lineHeight: 22 }}>
+                {d.key === todayKey ? 'Today' : DAY_LONG.format(d.date)}
+              </Txt>
+              <Txt v="meta" style={{ fontFamily: font.body400 }}>
+                {d.key === todayKey ? DAY_NAME.format(d.date) : DAY_DATE.format(d.date)}
+              </Txt>
             </View>
-            <Txt v="note">
-              Your heavier time was around {heaviestWindow(d).label}. The shirt read {fmtDuration(measuredMin(d))}
-              {gaps ? ` (with ${gaps} ${gaps === 1 ? 'gap' : 'gaps'})` : ''}, and you got {n} {n === 1 ? 'nudge' : 'nudges'}.
-            </Txt>
-            {note && (
-              <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start', backgroundColor: note.mismatch ? color.sageMist : 'transparent', borderRadius: 12, padding: note.mismatch ? 10 : 0 }}>
-                {note.mismatch && <Icon name="info" size={16} stroke={color.deepSage} />}
-                <Txt v="note" style={{ flex: 1 }}>
-                  {note.text}
-                </Txt>
-              </View>
-            )}
+            <DayPair
+              feel={feel}
+              window={heaviestWindow(d).label}
+              readMin={measuredMin(d)}
+              nudges={n}
+              gaps={gaps}
+              mismatch={note?.mismatch ? note.text : null}
+              onCheckIn={d.key === todayKey ? () => router.navigate('/home') : undefined}
+              noFeelHint="No check-in"
+              fmtDuration={fmtDuration}
+            />
           </Card>
         );
       })}
