@@ -152,3 +152,19 @@ export function feelNote(c: Compared, feel: Feel): { text: string; mismatch: boo
   if (c === 'less') return { text: 'That lines up with a lighter day on the shirt.', mismatch: false };
   return { text: 'The shirt read a fairly usual day.', mismatch: false };
 }
+
+/** The detailed log as CSV: one row per 15-minute block. Unread blocks say so instead of guessing. */
+export function weekCsv(week: Day[], feelings: Record<string, Feel>) {
+  const rows = ['date,block_start,minutes_read,minutes_past_alert_point,no_reading,felt'];
+  for (const d of week) {
+    d.blocks.forEach((b, i) => {
+      const mins = START_HOUR * 60 + i * BLOCK_MIN;
+      const start = `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+      const gap = b.measured < GAP_BELOW;
+      const read = gap ? '' : (b.measured * BLOCK_MIN).toFixed(1);
+      const past = gap ? '' : (b.measured * b.slouch * BLOCK_MIN).toFixed(1);
+      rows.push([d.key, start, read, past, gap ? 'yes' : 'no', feelings[d.key] ?? ''].join(','));
+    });
+  }
+  return rows.join('\n') + '\n';
+}

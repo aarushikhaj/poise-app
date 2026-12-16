@@ -11,7 +11,7 @@ import type { Sensitivity } from '../calibration/checks';
 import { app, updatePrefs, type AlertType } from '../state/app';
 import { useStore } from '../state/emitter';
 import { hush, say } from '../state/voice';
-import { color } from '../theme/tokens';
+import { color, radius } from '../theme/tokens';
 
 const DELAYS = [30, 45, 60, 90, 120, 180, 240, 300];
 export const fmtDelay = (s: number) => (s < 60 ? `${s} sec` : `${s / 60} min`);
@@ -30,7 +30,7 @@ export default function Preferences() {
   return (
     <Screen
       step={editing ? undefined : 10}
-      title={editing ? 'Alert preferences' : 'How should we nudge you?'}
+      title={editing ? 'Settings' : 'How should we nudge you?'}
       gap={18}
       footer={
         editing ? (
@@ -99,7 +99,38 @@ export default function Preferences() {
         </View>
         <Toggle label="Quiet hours" value={prefs.quietHours} onChange={(v) => updatePrefs({ quietHours: v })} />
       </Card>
-      <Txt v="small">You can change these any time in Settings.</Txt>
+      {editing ? (
+        <View style={{ gap: 10 }}>
+          <Label>Your data</Label>
+          <Pressable
+            testID="open-data"
+            accessibilityRole="button"
+            accessibilityHint="Day-by-day graphs and a CSV export"
+            onPress={() => router.push('/data')}
+            style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 12,
+              padding: 14,
+              borderRadius: radius.card,
+              borderWidth: 1,
+              borderColor: color.sand,
+              backgroundColor: hovered ? color.sageMist : color.linen,
+            })}
+          >
+            <Icon name="chart" />
+            <View style={{ flex: 1, gap: 2 }}>
+              <Txt v="label">Detailed data</Txt>
+              <Txt v="small">Day-by-day graphs, and export as CSV</Txt>
+            </View>
+            <View style={{ transform: [{ rotate: '180deg' }] }}>
+              <Icon name="back" size={18} stroke={color.deepTide} />
+            </View>
+          </Pressable>
+        </View>
+      ) : (
+        <Txt v="small">You can change these any time in Settings.</Txt>
+      )}
     </Screen>
   );
 }

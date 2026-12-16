@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, View } from 'react-native';
 import { Card, Pill } from '../components/Bits';
-import { DayStrip, DayStripKey } from '../components/DayStrip';
 import { Icon } from '../components/Icon';
 import { Screen } from '../components/Screen';
 import { Txt } from '../components/Txt';
@@ -60,7 +59,7 @@ export default function History() {
         <Txt v="h1" accessibilityRole="header">
           Your week
         </Txt>
-        <Txt v="lead">Patterns, not a score. Gaps are times the shirt was off or unsure, and they stay empty.</Txt>
+        <Txt v="lead">Patterns in words, not a score. For the detailed 15-minute data, go to Settings, then Detailed data.</Txt>
       </View>
 
       <View testID="week-pattern" style={{ backgroundColor: color.sage, borderRadius: radius.panel, padding: 18, gap: 10 }}>
@@ -78,7 +77,6 @@ export default function History() {
             {mismatches > 0 ? ` On ${mismatches} ${mismatches === 1 ? 'day' : 'days'}, how you felt and what the shirt read didn't line up.` : ''}
           </Txt>
         </View>
-        <DayStripKey onSage />
       </View>
 
       {[...week].reverse().map((d) => {
@@ -92,10 +90,9 @@ export default function History() {
               <Txt v="label">{d.key === todayKey ? 'Today' : DAY_NAME.format(d.date)}</Txt>
               {feel ? <Pill label={`Felt ${FEEL_LABEL[feel].toLowerCase()}`} tone="brand" /> : <Pill label="No check-in" tone="quiet" />}
             </View>
-            <DayStrip day={d} height={32} axis={false} />
-            <Txt v="small">
-              Read {fmtDuration(measuredMin(d))} · most around {heaviestWindow(d).label} · {n} {n === 1 ? 'nudge' : 'nudges'}
-              {gaps ? ` · ${gaps} ${gaps === 1 ? 'gap' : 'gaps'}` : ''}
+            <Txt v="note">
+              Your heavier time was around {heaviestWindow(d).label}. The shirt read {fmtDuration(measuredMin(d))}
+              {gaps ? ` (with ${gaps} ${gaps === 1 ? 'gap' : 'gaps'})` : ''}, and you got {n} {n === 1 ? 'nudge' : 'nudges'}.
             </Txt>
             {note && (
               <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-start', backgroundColor: note.mismatch ? color.sageMist : 'transparent', borderRadius: 12, padding: note.mismatch ? 10 : 0 }}>

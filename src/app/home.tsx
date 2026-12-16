@@ -1,10 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Pressable, View } from 'react-native';
+import { Animated, Easing, Pressable, View } from 'react-native';
 import { Card, Pill } from '../components/Bits';
 import { Button } from '../components/Button';
 import { Label } from '../components/Controls';
 import { DayStrip, DayStripKey } from '../components/DayStrip';
+import { FeelGlyph } from '../components/FeelGlyph';
 import { RangeBar } from '../components/FarView';
 import { Icon } from '../components/Icon';
 import { Mark } from '../components/Logo';
@@ -31,10 +32,10 @@ const NUDGE_LINES = [
   'Check in with your upper back. Anything to ease?',
 ];
 
-/** How long a check-in shows the live reading before it folds away again. */
-const READING_SECONDS = 20;
-/** The pause before the reading, for the wearer to notice their own body first. */
-const NOTICE_MS = 3000;
+/** How long a check-in shows the reading and today's data before it folds away again. */
+const READING_SECONDS = 45;
+/** The pause before any data: one slow breath in and out, noticing the shoulders. */
+const BREATHE_MS = 5000;
 
 function greeting() {
   const h = new Date().getHours();
@@ -42,7 +43,7 @@ function greeting() {
 }
 
 type Toast = { kind: 'vibration' | 'notification' | 'info'; text: string; key: number; nudge?: boolean };
-type Check = { phase: 'closed' } | { phase: 'notice' } | { phase: 'reading'; until: number };
+type Check = { phase: 'closed' } | { phase: 'breathe' } | { phase: 'reading'; until: number };
 
 /** Home: patterns from today, a check-in on the shirt's reading, how your back feels, sensors, recalibration. */
 export default function Home() {
@@ -76,8 +77,8 @@ export default function Home() {
   }, [toast]);
   // Notice first, then the reading; then it folds away on its own.
   useEffect(() => {
-    if (check.phase !== 'notice') return;
-    const t = setTimeout(() => setCheck({ phase: 'reading', until: Date.now() + READING_SECONDS * 1000 }), NOTICE_MS);
+    if (check.phase !== 'breathe') return;
+    const t = setTimeout(() => setCheck({ phase: 'reading', until: Date.now() + READING_SECONDS * 1000 }), BREATHE_MS);
     return () => clearTimeout(t);
   }, [check.phase]);
   useEffect(() => {
@@ -155,7 +156,7 @@ export default function Home() {
               POISE
             </Txt>
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel="Alert preferences" onPress={() => router.push({ pathname: '/preferences', params: { from: 'home' } })} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: color.sageMist, alignItems: 'center', justifyContent: 'center' }}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Settings" onPress={() => router.push({ pathname: '/preferences', params: { from: 'home' } })} style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: color.sageMist, alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="settings" size={20} stroke={color.deepTide} />
           </Pressable>
         </View>
@@ -163,38 +164,12 @@ export default function Home() {
           {greeting()}
         </Txt>
 
-        {/* Today: a pattern in words, the day as a strip with gaps left as gaps. No score. */}
-        <View testID="today-card" style={{ backgroundColor: color.sage, borderRadius: radius.panel, padding: 18, gap: 12 }}>
-          <Txt v="overline" style={{ color: color.deepTide }}>
-            Today · sample data
-          </Txt>
-          <View style={{ gap: 4 }}>
-            <Txt v="h2" style={{ fontSize: 20, lineHeight: 25 }}>
-              Most of your time past the alert point was around {win.label}.
-            </Txt>
-            <Txt v="labelSm" style={{ fontFamily: font.body400 }}>
-              The shirt read {fmtDuration(measuredMin(today))} of your day · {nudgesToday} {nudgesToday === 1 ? 'nudge' : 'nudges'}
-            </Txt>
-          </View>
-          <DayStrip day={today} onSage />
-          <DayStripKey onSage />
-          <Pressable
-            testID="look-back"
-            accessibilityRole="link"
-            onPress={() => router.push('/history')}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', minHeight: 44 }}
-          >
-            <Txt v="labelSm">Look back over your week</Txt>
-            <View style={{ transform: [{ rotate: '180deg' }] }}>
-              <Icon name="back" size={16} stroke={color.deepTide} width={2.4} />
-            </View>
-          </Pressable>
-        </View>
+        <FeelCard feel={state.journal.feelings[todayKey]} note={(f) => feelNote(compareToUsual(today, week), f).text} />
 
-        {/* The live reading is something you check, not something always on. */}
+        {/* The reading, and today's data with it, is something you check, not something always on. */}
         <Card style={{ gap: 12, paddingVertical: 14 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-            <Txt v="label">What the shirt reads</Txt>
+            <Txt v="label">Current sensor reading</Txt>
             <View accessibilityLiveRegion="polite" testID="reading-pill">
               {check.phase === 'reading' && clear ? (
                 <Pill label={slouching ? 'Past your alert point' : 'Upright side'} tone={slouching ? 'fix' : 'good'} />
@@ -209,16 +184,11 @@ export default function Home() {
               <Txt v="note" testID="ambient">
                 {ambient}
               </Txt>
-              <Button testID="check-in" kind="secondary" label="Check in" onPress={() => setCheck({ phase: 'notice' })} accessibilityHint="Shows the shirt's live reading for a short while" />
+              <Button testID="check-in" kind="secondary" label="Check in" onPress={() => setCheck({ phase: 'breathe' })} accessibilityHint="A five-second breath, then the shirt's reading and today's data" />
             </>
           )}
 
-          {check.phase === 'notice' && (
-            <View style={{ gap: 8 }} accessibilityLiveRegion="polite">
-              <Txt v="body">Before you look: notice your shoulders and upper back. How do they feel right now?</Txt>
-              <Button testID="show-reading" kind="text" label="Show the reading" onPress={() => setCheck({ phase: 'reading', until: Date.now() + READING_SECONDS * 1000 })} />
-            </View>
-          )}
+          {check.phase === 'breathe' && <Breathe onSkip={() => setCheck({ phase: 'reading', until: Date.now() + READING_SECONDS * 1000 })} />}
 
           {check.phase === 'reading' && (
             <View style={{ gap: 10 }} testID="reading">
@@ -229,6 +199,25 @@ export default function Home() {
                 </Txt>
               )}
               {clear && slouching && !alerted.current && !quiet && !easing && <Txt v="note">A nudge in {alertIn}s if you stay here.</Txt>}
+              <View testID="today-data" style={{ backgroundColor: color.sage, borderRadius: radius.banner, padding: 16, gap: 10, marginTop: 4 }}>
+                <Txt v="overline" style={{ color: color.deepTide }}>
+                  Today so far · sample data
+                </Txt>
+                <Txt v="h2" style={{ fontSize: 18, lineHeight: 23 }}>
+                  Most of your time past the alert point was around {win.label}.
+                </Txt>
+                <Txt v="labelSm" style={{ fontFamily: font.body400 }}>
+                  The shirt read {fmtDuration(measuredMin(today))} of your day · {nudgesToday} {nudgesToday === 1 ? 'nudge' : 'nudges'}
+                </Txt>
+                <DayStrip day={today} onSage height={36} />
+                <DayStripKey onSage />
+              </View>
+              <Pressable testID="look-back" accessibilityRole="link" onPress={() => router.push('/history')} style={{ flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', minHeight: 44 }}>
+                <Txt v="labelSm" style={{ color: color.deepSage }}>Look back over your week</Txt>
+                <View style={{ transform: [{ rotate: '180deg' }] }}>
+                  <Icon name="back" size={16} stroke={color.deepSage} width={2.4} />
+                </View>
+              </Pressable>
               <Txt v="small">This is the shirt's reading of your posture, not your body itself. It folds away in {Math.max(0, Math.ceil((check.until - now) / 1000))}s.</Txt>
               <Button kind="text" label="Done" onPress={() => setCheck({ phase: 'closed' })} />
             </View>
@@ -264,8 +253,6 @@ export default function Home() {
             />
           </Card>
         )}
-
-        <FeelCard feel={state.journal.feelings[todayKey]} note={(f) => feelNote(compareToUsual(today, week), f).text} />
 
         <Card style={{ gap: 12, paddingVertical: 14 }}>
           <Label>Sensors</Label>
@@ -314,52 +301,116 @@ export default function Home() {
 
 const FEELS: Feel[] = ['easy', 'okay', 'stiff', 'sore'];
 
-/** A felt-sense check-in. It sits beside the data; neither one is the final word. */
+/** One slow breath, in and out, before any data: notice the shoulders first. */
+function Breathe({ onSkip }: { onSkip: () => void }) {
+  const scale = useRef(new Animated.Value(0.55)).current;
+  const [left, setLeft] = useState(BREATHE_MS / 1000);
+  useEffect(() => {
+    const half = BREATHE_MS / 2;
+    Animated.sequence([
+      Animated.timing(scale, { toValue: 1, duration: half, easing: Easing.inOut(Easing.sin), useNativeDriver: false }),
+      Animated.timing(scale, { toValue: 0.55, duration: half, easing: Easing.inOut(Easing.sin), useNativeDriver: false }),
+    ]).start();
+    const start = Date.now();
+    const t = setInterval(() => setLeft(Math.max(1, Math.ceil((BREATHE_MS - (Date.now() - start)) / 1000))), 200);
+    return () => clearInterval(t);
+  }, [scale]);
+  const inhaling = left > BREATHE_MS / 2000;
+  return (
+    <View testID="breathe" style={{ alignItems: 'center', gap: 12, paddingVertical: 6 }}>
+      <View style={{ width: 150, height: 150, alignItems: 'center', justifyContent: 'center' }}>
+        <Animated.View style={{ position: 'absolute', width: 150, height: 150, borderRadius: 75, backgroundColor: color.sage, transform: [{ scale }] }} />
+        <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: color.deepTide, alignItems: 'center', justifyContent: 'center' }}>
+          <Txt accessibilityLabel={`${left} seconds`} style={{ fontFamily: font.heading800, fontSize: 28, color: color.white }}>
+            {left}
+          </Txt>
+        </View>
+      </View>
+      <Txt accessibilityLiveRegion="polite" style={{ fontFamily: font.heading800, fontSize: 22, lineHeight: 27, color: color.deepTide }}>
+        {inhaling ? 'Breathe in…' : 'Breathe out…'}
+      </Txt>
+      <Txt v="body" style={{ textAlign: 'center' }}>
+        Notice your shoulders and upper back. How do they feel right now?
+      </Txt>
+      <Button kind="text" label="Skip to the reading" onPress={onSkip} />
+    </View>
+  );
+}
+
+/** A felt-sense check-in, first on Home. It sits beside the data; neither one is the final word. */
 function FeelCard({ feel, note }: { feel?: Feel; note: (f: Feel) => string }) {
   const [editing, setEditing] = useState(false);
   const asking = !feel || editing;
   return (
-    <Card style={{ gap: 12, paddingVertical: 14 }} testID="feel-card">
-      <Txt v="label">How's your back today?</Txt>
+    <View testID="feel-card" style={{ backgroundColor: color.deepTide, borderRadius: radius.panel, padding: 20, gap: 16 }}>
+      <View style={{ gap: 4 }}>
+        <Txt v="overline" style={{ color: color.sage }}>
+          Check in with yourself
+        </Txt>
+        <Txt accessibilityRole="header" style={{ fontFamily: font.heading800, fontSize: 28, lineHeight: 33, color: color.white }}>
+          How's your back today?
+        </Txt>
+      </View>
       {asking ? (
         <>
-          <Txt v="small">Usually asked in the evening. Your answer sits next to the shirt's reading in your week.</Txt>
-          <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: 8 }}>
-            {FEELS.map((f) => (
-              <Pressable
-                key={f}
-                testID={`feel-${f}`}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: feel === f }}
-                onPress={() => {
-                  setFeeling(f);
-                  setEditing(false);
-                }}
-                style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({
-                  flex: 1,
-                  minHeight: 44,
-                  borderRadius: radius.button,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backgroundColor: feel === f ? color.deepTide : hovered ? color.sand : color.sageMist,
-                })}
-              >
-                <Txt v="labelSm" style={{ color: feel === f ? color.white : color.deepTide }}>
-                  {FEEL_LABEL[f]}
-                </Txt>
-              </Pressable>
-            ))}
+          <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            {FEELS.map((f) => {
+              const on = feel === f;
+              return (
+                <Pressable
+                  key={f}
+                  testID={`feel-${f}`}
+                  accessibilityRole="radio"
+                  accessibilityLabel={FEEL_LABEL[f]}
+                  accessibilityState={{ checked: on }}
+                  onPress={() => {
+                    setFeeling(f);
+                    setEditing(false);
+                  }}
+                  style={({ hovered }: { pressed: boolean; hovered?: boolean }) => ({
+                    flexBasis: '46%',
+                    flexGrow: 1,
+                    minHeight: 104,
+                    borderRadius: radius.card,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 6,
+                    backgroundColor: on ? color.linen : hovered ? color.sageMist : color.sage,
+                    borderWidth: on ? 3 : 0,
+                    borderColor: color.sage,
+                  })}
+                >
+                  <FeelGlyph feel={f} ink={color.deepTide} size={48} />
+                  <Txt style={{ fontFamily: font.heading800, fontSize: 18, color: color.deepTide }}>{FEEL_LABEL[f]}</Txt>
+                </Pressable>
+              );
+            })}
           </View>
+          <Txt v="note" style={{ color: color.sageMist }}>
+            Best answered in the evening. Your answer sits next to the shirt's reading in your week.
+          </Txt>
         </>
       ) : (
-        <View style={{ gap: 6 }}>
-          <Txt v="body" testID="feel-answer">
-            You said <Txt v="label">{FEEL_LABEL[feel]}</Txt>. {note(feel)}
-          </Txt>
-          <Button kind="text" label="Change" onPress={() => setEditing(true)} style={{ alignSelf: 'flex-start' }} />
+        <View style={{ flexDirection: 'row', gap: 16, alignItems: 'center' }}>
+          <View style={{ width: 84, height: 84, borderRadius: radius.card, backgroundColor: color.sage, alignItems: 'center', justifyContent: 'center' }}>
+            <FeelGlyph feel={feel} ink={color.deepTide} size={60} />
+          </View>
+          <View style={{ flex: 1, gap: 4 }}>
+            <Txt testID="feel-answer" style={{ fontFamily: font.heading800, fontSize: 22, lineHeight: 27, color: color.white }}>
+              You said {FEEL_LABEL[feel]}.
+            </Txt>
+            <Txt v="note" style={{ color: color.sageMist }}>
+              {note(feel)}
+            </Txt>
+            <Pressable accessibilityRole="button" onPress={() => setEditing(true)} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
+              <Txt v="labelSm" style={{ color: color.sage, textDecorationLine: 'underline' }}>
+                Change
+              </Txt>
+            </Pressable>
+          </View>
         </View>
       )}
-    </Card>
+    </View>
   );
 }
 

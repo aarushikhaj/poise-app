@@ -4,7 +4,7 @@ import { color } from '../theme/tokens';
 /** 2px line icons (Lucide-like), drawn from the reference screens. */
 export type IconName =
   | 'battery' | 'shirt' | 'wall' | 'chair' | 'info' | 'speaker' | 'back' | 'check'
-  | 'close' | 'bluetooth' | 'refresh' | 'settings' | 'vibrate' | 'bell' | 'moon' | 'bolt' | 'help';
+  | 'close' | 'bluetooth' | 'refresh' | 'settings' | 'vibrate' | 'bell' | 'moon' | 'bolt' | 'help' | 'chart';
 
 export function Icon({ name, size = 22, stroke = color.deepSage, width = 2 }: { name: IconName; size?: number; stroke?: string; width?: number }) {
   const p = { fill: 'none', stroke, strokeWidth: width, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
@@ -26,6 +26,7 @@ export function Icon({ name, size = 22, stroke = color.deepSage, width = 2 }: { 
       {name === 'vibrate' && (<><Rect x={8} y={4} width={8} height={16} rx={2} {...p} /><Path d="M4 8v8M20 8v8M1.5 10v4M22.5 10v4" {...p} /></>)}
       {name === 'bell' && <Path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" {...p} />}
       {name === 'moon' && <Path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" {...p} />}
+      {name === 'chart' && <Path d="M4 20h16M7 16v-5M12 16V7M17 16v-3" {...p} />}
       {name === 'bolt' && <Path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" {...p} />}
     </Svg>
   );

@@ -20,8 +20,9 @@ The design handoff (brand, tokens, reference screens, product spec) lives in [`d
 | 8 | Slouch capture | **Required.** Doubles as a check that the sitting baseline wasn't already slouched |
 | 9 | Test the alert | Slouch → sensor 1 buzzes → "Did you feel it?" |
 | 10 | Alert preferences | Type, delay (30 s – 5 min), sensitivity, quiet hours |
-| – | Home | Today as a pattern, a "Check in" on the shirt's live reading, nudges you can answer, how your back feels, sensors, quick recalibrate |
-| – | Your week | Seven days as patterns, with how you felt beside what the shirt read |
+| – | Home | "How's your back today?" first, then a "Check in" (a 5-second breath, then the sensor reading and today's data), nudges you can answer, sensors, quick recalibrate |
+| – | Your week | Seven days in words, with how you felt beside what the shirt read. No graphs |
+| – | Settings → Detailed data | The day-by-day 15-minute graphs, and export as CSV |
 
 Steps 6–9 are designed to be used from ~6 ft away: large type, a big countdown ring, and every instruction spoken (`expo-speech`) and captioned.
 
@@ -40,13 +41,14 @@ Alerts fire on **sustained** slouching past the alert point (sensitivity sets wh
 
 Home follows two DRS2026 papers: *Questioning one's body* (people over-trust body sensors, force their bodies to match the data, and start doubting themselves) and *Tangible conversations for uncertain futures* (uncertainty can be named and talked about, and people need things they can come back to). In practice:
 
-- **The live reading is a check-in, not a mirror.** The live bar is hidden by default. "Check in" first asks you to notice your shoulders, then shows the reading for 20 seconds and folds it away. Nudges stay the main live channel.
-- **It's labelled as the shirt's reading, and it says when it isn't sure.** "What the shirt reads" shows Reading clearly, Settling (you're moving) or Not sure (a pod is off the body or disconnected, or the shirt has ridden up). An unsure reading greys out the bar, hides the live marker and never triggers a nudge (`src/calibration/quality.ts`).
+- **How you feel comes first.** Home opens with "How's your back today?", above any data.
+- **The data is a check-in, not a mirror.** Home shows no graphs by default. "Check in" starts with a 5-second breath in and out while you notice your shoulders. Then it shows the current sensor reading together with today's data, and folds both away after 45 seconds. Nudges stay the main live channel.
+- **It's labelled as the shirt's reading, and it says when it isn't sure.** "Current sensor reading" shows Reading clearly, Settling (you're moving) or Not sure (a pod is off the body or disconnected, or the shirt has ridden up). An unsure reading greys out the bar, hides the live marker and never triggers a nudge (`src/calibration/quality.ts`).
 - **Nudges ask about your body first.** For example: "Notice your shoulders. How do they feel?" Tapping one shows the reading.
 - **You can disagree.** Each nudge offers "Felt fine" (no nudges for 20 minutes) and "That's not me" (the shirt misread you). Two misreads since the last calibration suggest a quick recalibration. Two "felt fine" replies in a day suggest Gentle sensitivity.
-- **No score.** Today and the week are described in words ("Most of your time past the alert point was around 2–4 PM") with a 15-minute strip of the day. There are no percentages, streaks or grades.
+- **No score, and less data by default.** Today and the week are described in words ("Most of your time past the alert point was around 2–4 PM"). There are no percentages, streaks or grades. The detailed 15-minute graphs live in Settings → Detailed data, which can also export a CSV.
 - **Gaps stay gaps.** Time the shirt couldn't read appears as dashed, empty columns, never filled in. The app says how much of the day it actually read.
-- **How you felt sits beside the data.** "How's your back today?" (Easy / Okay / Stiff / Sore) is shown next to the shirt's reading for that day. When the two don't line up, the app points that out without deciding which one is right.
+- **How you felt sits beside the data.** "How's your back today?" (Easy / Okay / Stiff / Sore, each with a small figure) is shown next to the shirt's reading for that day. When the two don't line up, the app points that out without deciding which one is right.
 
 History is sample data (`src/history/week.ts`). The live demo adds your own nudges and check-ins, which are stored on the device.
 

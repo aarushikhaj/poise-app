@@ -25,6 +25,7 @@ const STEPS: { label: string; path: string; prep?: 'reset' | 'connect' | 'ready'
   { label: '10 Preferences', path: '/preferences', prep: 'ready' },
   { label: 'Home', path: '/home', prep: 'ready' },
   { label: 'Your week', path: '/history', prep: 'ready' },
+  { label: 'Detailed data', path: '/data', prep: 'ready' },
 ];
 
 function Chip({ label, on, onPress, id }: { label: string; on: boolean; onPress: () => void; id?: string }) {
@@ -100,7 +101,7 @@ export function DebugPanel({ onClose }: { onClose?: () => void }) {
   const go = (p: (typeof STEPS)[number]) => {
     hush();
     prep(p.prep);
-    if (p.path === '/home' || p.path === '/history') app.set((s) => ({ ...s, setupComplete: true, mode: 'full' }));
+    if (p.path === '/home' || p.path === '/history' || p.path === '/data') app.set((s) => ({ ...s, setupComplete: true, mode: 'full' }));
     else if (p.path === '/') app.set((s) => ({ ...s, setupComplete: false, mode: 'full' }));
     else app.set((s) => ({ ...s, mode: 'full' }));
     router.replace(p.path as never);
