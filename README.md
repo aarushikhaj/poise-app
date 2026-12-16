@@ -96,5 +96,6 @@ Swapping in real hardware means writing a `react-native-ble-plx` implementation 
 
 ## Deploy
 
+- **Demo link for a QR code:** `https://aarushikhaj.github.io/poise-app/?setup` always opens on the Welcome screen, even on a phone that finished setup before (`src/state/app.ts`).
 - **GitHub Pages:** `.github/workflows/deploy-pages.yml` builds the web export on every push to `main` and publishes it at `https://<owner>.github.io/<repo>/`. If the first run can't enable Pages, set **Settings → Pages → Source: GitHub Actions** and re-run it.
 - **claude.ai page:** `EXPO_BASE_URL=. npx expo export --platform web --output-dir dist-page && node scripts/claude-page.mjs dist-page` produces files a claude.ai page can host.

@@ -72,9 +72,19 @@ export const hydrated = new Store(false);
 
 const KEY = 'poise.app.v1';
 
+/**
+ * A link ending in ?setup (the demo's QR code) always opens on the Welcome screen, even on a phone
+ * that went through setup before. Moving on to pairing drops the flag from the address, so a
+ * reload mid-setup keeps progress.
+ */
+function startFreshFromLink() {
+  if (typeof window === 'undefined' || !window.location) return false;
+  return new URLSearchParams(window.location.search).has('setup');
+}
+
 export async function hydrate() {
   try {
-    const raw = await AsyncStorage.getItem(KEY);
+    const raw = startFreshFromLink() ? null : await AsyncStorage.getItem(KEY);
     if (raw) {
       const saved = JSON.parse(raw) as Partial<AppState>;
       app.set({ ...INITIAL_STATE, ...saved, mode: 'full', prefs: { ...DEFAULT_PREFS, ...saved.prefs }, journal: { ...EMPTY_JOURNAL, ...saved.journal } });
